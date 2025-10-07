@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluador de Ideas Estratégicas para PYMEs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Página Principal -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>Evaluador de Ideas Estratégicas para PYMEs</h1>
+                <p class="hero-description">
+                    Convierte tus ideas en iniciativas exitosas con un proceso sistemático de evaluación. 
+                    Nuestra herramienta te guía paso a paso para tomar decisiones informadas sobre tus 
+                    proyectos estratégicos.
+                </p>
+                <button class="btn btn--primary btn--lg" onclick="startEvaluation()">
+                    Comenzar Evaluación
+                </button>
+            </div>
+
+            <div class="methodology-info">
+                <h2>Metodologías Incluidas</h2>
+                <div class="methodology-grid">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Matriz Estrella</h3>
+                            <p>Evalúa tus ideas en 5 dimensiones clave: viabilidad, capacidades, competencia, sector y pasión.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Business Model Canvas</h3>
+                            <p>Versión simplificada enfocada en los 4 elementos más críticos para PYMEs.</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Análisis Financiero</h3>
+                            <p>Evalúa viabilidad económica con cálculos de ROI y punto de equilibrio.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-diagram">
+                    <h3>Proceso Completo de Gestión de Ideas</h3>
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/10bdeb0a438cdb975f726c5a4d95a8d4/2d9d6bdf-b7e9-4dae-a2b6-24ad7241b40d/2b2dc97d.png" 
+                         alt="Proceso de Gestión de Ideas Estratégicas" class="process-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulario de Idea -->
+        <section id="idea-form" class="section">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 20%"></div>
+            </div>
+            
+            <h2>Información Básica de tu Idea</h2>
+            <form id="ideaFormElement">
+                <div class="form-group">
+                    <label class="form-label">Nombre de la Idea *</label>
+                    <input type="text" id="ideaName" class="form-control" required 
+                           placeholder="Ej: App de delivery para restaurantes locales">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Descripción Breve de tu Negocio Actual</label>
+                    <textarea id="businessDescription" class="form-control" rows="3"
+                             placeholder="Describe brevemente tu empresa actual: sector, tamaño, principales actividades..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Tipo de Idea *</label>
+                    <select id="ideaType" class="form-control" required>
+                        <option value="">Selecciona el tipo de idea</option>
+                        <option value="nuevo-producto">Nuevo Producto</option>
+                        <option value="nuevo-servicio">Nuevo Servicio</option>
+                        <option value="mejora-proceso">Mejora de Proceso</option>
+                        <option value="expansion">Expansión de Mercado</option>
+                        <option value="digitalizacion">Digitalización</option>
+                        <option value="nuevo-negocio">Nuevo Modelo de Negocio</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" onclick="goToSection('home')">
+                        Volver
+                    </button>
+                    <button type="submit" class="btn btn--primary">
+                        Siguiente: Evaluar Criterios
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Matriz Estrella -->
+        <section id="star-matrix" class="section">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 40%"></div>
+            </div>
+            
+            <h2>Evaluación con Matriz Estrella</h2>
+            <p class="section-description">Evalúa tu idea en cada uno de los siguientes criterios del 1 al 5:</p>
+            
+            <div id="criteria-container">
+                <!-- Los criterios se generarán dinámicamente -->
+            </div>
+
+            <div class="score-summary">
+                <h3>Puntuación Actual: <span id="currentScore">0.0</span>/5.0</h3>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn--outline" onclick="goToSection('idea-form')">
+                    Volver
+                </button>
+                <button type="button" class="btn btn--primary" id="nextToCanvas" onclick="goToSection('canvas')" disabled>
+                    Siguiente: Business Canvas
+                </button>
+            </div>
+        </section>
+
+        <!-- Business Model Canvas -->
+        <section id="canvas" class="section">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 60%"></div>
+            </div>
+            
+            <h2>Business Model Canvas Simplificado</h2>
+            <p class="section-description">Completa los 4 elementos clave de tu modelo de negocio:</p>
+            
+            <form id="canvasForm">
+                <div id="canvas-elements">
+                    <!-- Los elementos se generarán dinámicamente -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" onclick="goToSection('star-matrix')">
+                        Volver
+                    </button>
+                    <button type="submit" class="btn btn--primary">
+                        Siguiente: Análisis Financiero
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Análisis Financiero -->
+        <section id="financial" class="section">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 80%"></div>
+            </div>
+            
+            <h2>Análisis Financiero Básico</h2>
+            <p class="section-description">Proporciona estimaciones financieras básicas:</p>
+            
+            <form id="financialForm">
+                <div class="financial-grid">
+                    <div class="form-group">
+                        <label class="form-label">Inversión Inicial Estimada ($)</label>
+                        <input type="number" id="initialInvestment" class="form-control" min="0" step="100"
+                               placeholder="10000">
+                        <small>Incluye equipos, software, marketing inicial, etc.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Ingresos Mensuales Proyectados ($)</label>
+                        <input type="number" id="monthlyRevenue" class="form-control" min="0" step="100"
+                               placeholder="5000">
+                        <small>Estimación conservadora de ingresos mensuales</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Costos Mensuales Estimados ($)</label>
+                        <input type="number" id="monthlyCosts" class="form-control" min="0" step="100"
+                               placeholder="2000">
+                        <small>Incluye operación, personal, marketing, etc.</small>
+                    </div>
+                </div>
+
+                <div class="financial-results" id="financialResults">
+                    <!-- Los resultados se mostrarán aquí -->
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" onclick="goToSection('canvas')">
+                        Volver
+                    </button>
+                    <button type="submit" class="btn btn--primary">
+                        Ver Resultados
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Resultados -->
+        <section id="results" class="section">
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%"></div>
+            </div>
+            
+            <div id="results-content">
+                <!-- Los resultados se generarán dinámicamente -->
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn--outline" onclick="goToSection('financial')">
+                    Volver a Financiero
+                </button>
+                <button type="button" class="btn btn--primary" onclick="downloadReport()">
+                    Descargar Reporte
+                </button>
+                <button type="button" class="btn btn--secondary" onclick="restartEvaluation()">
+                    Evaluar Otra Idea
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

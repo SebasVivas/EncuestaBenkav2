@@ -1,0 +1,10 @@
+Criterio,Descripción,Ponderación Sugerida (%),Escala de Evaluación,Factores Clave a Considerar
+Alineación Estratégica,Grado en que la iniciativa se alinea con los objetivos estratégicos de la organización,25,1-10 (10 = Perfecta alineación),"Misión, visión, objetivos corporativos, prioridades estratégicas"
+ROI/Viabilidad Financiera,Retorno esperado de la inversión y viabilidad económica del proyecto,30,1-10 (10 = ROI muy alto),"Costos, beneficios cuantificables, período de recuperación, flujo de caja"
+Impacto en el Cliente,Beneficios directos e indirectos que recibirán los clientes o usuarios finales,20,1-10 (10 = Impacto muy positivo),"Satisfacción del cliente, experiencia de usuario, valor agregado"
+Innovación y Tecnología,Nivel de innovación tecnológica y diferenciación competitiva que aporta,15,1-10 (10 = Altamente innovador),"Diferenciación competitiva, capacidades tecnológicas, patentes"
+Recursos Requeridos,"Cantidad de recursos humanos, financieros y tecnológicos necesarios",10,1-10 (10 = Recursos mínimos requeridos),"Presupuesto disponible, personal especializado, infraestructura"
+Riesgo Asociado,"Evaluación de riesgos técnicos, operacionales y de mercado asociados",15,1-10 (10 = Riesgo muy bajo),"Riesgos técnicos, regulatorios, de mercado, operacionales"
+Tiempo de Implementación,Plazo estimado para implementación completa y obtención de resultados,10,1-10 (10 = Implementación muy rápida),"Complejidad, dependencias, recursos críticos, calendario"
+Impacto en Operaciones,"Impacto en procesos internos, sistemas existentes y operaciones diarias",10,1-10 (10 = Impacto muy positivo),"Interrupción de procesos, capacitación requerida, cambios organizacionales"
+Sostenibilidad a Largo Plazo,Capacidad de generar valor sostenible y adaptarse a cambios futuros,10,1-10 (10 = Muy sostenible),"Tendencias del mercado, escalabilidad, adaptabilidad"
